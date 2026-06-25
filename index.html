@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrapper Faucets — idle-mine real crypto for free</title>
+<meta name="description" content="Idle-mine real crypto for free — power up mining rigs and stack coins 24/7, even while you're away. Bitcoin, Dogecoin, TRON, Pepe, ZERO, and ZerGirls." />
+<meta property="og:title" content="Scrapper Faucets — idle-mine real crypto for free" />
+<meta property="og:description" content="Power up mining rigs and stack coins 24/7. Claim straight to your wallet. Pick a coin." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="og.png" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root{ --bg:#0a0b12; --panel:#13151f; --text:#eceef6; --muted:#8b8fa6; --line:#262a3b; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background:radial-gradient(1100px 560px at 50% -8%, #181d33 0%, var(--bg) 58%);
+    color:var(--text); min-height:100vh; padding:54px 18px 60px;
+    font-family:Inter, system-ui, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:980px; margin:0 auto; }
+
+  header{ text-align:center; margin-bottom:34px; }
+  .pick{ font-size:44px; line-height:1; }
+  h1{ font-size:clamp(28px,6vw,38px); font-weight:800; letter-spacing:-.5px; margin:8px 0 12px; }
+  h1 .g{ background:linear-gradient(90deg,#f7931a,#f4c430,#62c14e,#2fe3c8,#ff6fb5);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .sub{ color:var(--muted); font-size:16px; max-width:560px; margin:0 auto; line-height:1.6; }
+  .points{ list-style:none; max-width:430px; margin:20px auto 0; display:grid; gap:11px; text-align:left; }
+  .points li{ display:flex; gap:11px; align-items:flex-start; color:var(--muted); font-size:15px; line-height:1.45; }
+  .points .e{ font-size:17px; flex:none; width:22px; text-align:center; line-height:1.4; }
+  .points b{ color:var(--text); font-weight:600; }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:18px; margin-top:30px; }
+  @media(min-width:660px){ .grid{ grid-template-columns:1fr 1fr; } }
+
+  .card{ display:flex; flex-direction:column; text-decoration:none; color:inherit;
+    background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+  .card:hover{ transform:translateY(-4px); border-color:var(--a); box-shadow:0 16px 38px -14px var(--a); }
+  .card:focus-visible{ outline:2px solid var(--a); outline-offset:2px; }
+
+  /* Hero = brand lockup: coin icon + wordmark (accent on "Scrapper") */
+  .hero{ position:relative; display:flex; align-items:center; justify-content:center; gap:13px; height:94px;
+    background:
+      radial-gradient(150px 84px at 50% 46%, color-mix(in srgb, var(--a) 28%, transparent), transparent 70%),
+      linear-gradient(165deg, color-mix(in srgb, var(--a) 13%, var(--panel)), var(--panel)); }
+  .hero::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 -1px 0 var(--line); }
+  .ic{ width:48px; height:48px; object-fit:contain; filter:drop-shadow(0 5px 14px rgba(0,0,0,.55)); flex:none; transition:transform .2s ease; }
+  .heart{ font-size:42px; line-height:1; color:var(--a); filter:drop-shadow(0 5px 14px rgba(0,0,0,.55)); transition:transform .2s ease; }
+  .card:hover .ic, .card:hover .heart{ transform:scale(1.09); }
+  .wm{ font-weight:800; font-size:23px; letter-spacing:-.3px; color:var(--text); }
+  .wm b{ color:var(--a); font-weight:800; }
+
+  .body{ display:flex; align-items:center; gap:12px; padding:14px 18px; }
+  .tag{ flex:1; min-width:0; color:var(--muted); font-size:13.5px; line-height:1.4; }
+  .chip{ font-family:"JetBrains Mono",monospace; font-weight:700; font-size:10.5px; color:var(--a);
+    border:1px solid color-mix(in srgb, var(--a) 48%, transparent); border-radius:999px;
+    padding:3px 7px; margin-right:7px; white-space:nowrap; vertical-align:1px; }
+  .go{ font-weight:700; font-size:13.5px; color:var(--a); white-space:nowrap;
+    border:1px solid color-mix(in srgb, var(--a) 45%, transparent); border-radius:999px; padding:8px 14px;
+    transition:background .16s ease, color .16s ease; flex:none; }
+  .card:hover .go{ background:var(--a); color:#0a0b12; }
+
+  footer{ text-align:center; color:var(--muted); font-size:12.5px; margin-top:42px; line-height:1.6; }
+
+  /* How it works */
+  .how{ margin-top:48px; animation:rise .6s ease .12s both; }
+  .how h2{ text-align:center; font-size:20px; font-weight:800; margin-bottom:22px; }
+  .steps{ display:grid; grid-template-columns:1fr; gap:16px; }
+  @media(min-width:660px){ .steps{ grid-template-columns:repeat(3,1fr); } }
+  .step{ display:flex; gap:13px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .num{ flex:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:15px; color:#0a0b12; background:linear-gradient(135deg,#f7931a,#ff6fb5); }
+  .step .h{ font-weight:700; font-size:15px; }
+  .step .p{ color:var(--muted); font-size:13.5px; line-height:1.45; margin-top:3px; }
+
+  /* Entrance motion */
+  @keyframes rise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  @keyframes fade{ from{ opacity:0; } to{ opacity:1; } }
+  header{ animation:rise .5s ease both; }
+  .grid{ animation:rise .6s ease .06s both; }
+  .card{ animation:fade .5s ease both; }
+  .card:nth-child(1){ animation-delay:.14s } .card:nth-child(2){ animation-delay:.20s }
+  .card:nth-child(3){ animation-delay:.26s } .card:nth-child(4){ animation-delay:.32s }
+  .card:nth-child(5){ animation-delay:.38s } .card:nth-child(6){ animation-delay:.44s }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="pick">⛏️</div>
+    <h1>Scrapper <span class="g">Faucets</span></h1>
+    <p class="sub">Idle-mine real crypto for free — sign in with your FaucetPay email and start collecting.</p>
+    <ul class="points">
+      <li><span class="e">🎁</span><span><b>Free faucet</b> every 30 minutes</span></li>
+      <li><span class="e">⛏️</span><span><b>Idle-mine 24/7</b> — stack coins even while you're away</span></li>
+      <li><span class="e">🔩</span><span><b>Collect &amp; upgrade rigs</b> for permanent hashrate boosts</span></li>
+      <li><span class="e">💰</span><span><b>Claim real crypto</b> straight to your FaucetPay wallet — 100% free</span></li>
+    </ul>
+  </header>
+
+  <div class="grid">
+
+    <a class="card" style="--a:#f7931a" href="https://btcscrapper.com" target="_blank" rel="noopener">
+      <div class="hero"><img class="ic" src="btc-logo.svg" alt="" /><span class="wm">Btc<b>Scrapper</b></span></div>
+      <div class="body"><span class="tag"><span class="chip">BTC</span>Idle-mine Bitcoin · collect mining rigs</span><span class="go">Visit&nbsp;→</span></div>
+    </a>
+
+    <a class="card" style="--a:#f4c430" href="https://dogescrapper.com" target="_blank" rel="noopener">
+      <div class="hero"><img class="ic" src="doge-logo.svg" alt="" /><span class="wm">Doge<b>Scrapper</b></span></div>
+      <div class="body"><span class="tag"><span class="chip">DOGE</span>Idle-mine Dogecoin · collect mining rigs</span><span class="go">Visit&nbsp;→</span></div>
+    </a>
+
+    <a class="card" style="--a:#ff6b61" href="https://tronscrapper.com" target="_blank" rel="noopener">
+      <div class="hero"><img class="ic" src="tron-logo.svg" alt="" /><span class="wm">Tron<b>Scrapper</b></span></div>
+      <div class="body"><span class="tag"><span class="chip">TRX</span>Idle-mine TRON · collect mining rigs</span><span class="go">Visit&nbsp;→</span></div>
+    </a>
+
+    <a class="card" style="--a:#62c14e" href="https://pepescrapper.com" target="_blank" rel="noopener">
+      <div class="hero"><img class="ic" src="pepe-logo.svg" alt="" /><span class="wm">Pepe<b>Scrapper</b></span></div>
+      <div class="body"><span class="tag"><span class="chip">PEPE</span>Idle-mine Pepe · collect mining rigs</span><span class="go">Visit&nbsp;→</span></div>
+    </a>
+
+  </div>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><div class="h">Pick a coin &amp; sign in</div><div class="p">Log in with just your FaucetPay email — no password, no deposit, ever.</div></div></div>
+      <div class="step"><div class="num">2</div><div><div class="h">Mine &amp; claim</div><div class="p">Idle-mine 24/7, grab the free faucet every 30 minutes, and collect mining rigs.</div></div></div>
+      <div class="step"><div class="num">3</div><div><div class="h">Cash out</div><div class="p">Claim your rewards straight to your FaucetPay wallet once you reach the minimum.</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    The “mining” here is a simulated in-browser game — it never uses your CPU or GPU.
+  </footer>
+</div>
+</body>
+</html>
